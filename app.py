@@ -226,6 +226,10 @@ for msg in st.session_state.mensajes:
 
 total_preguntas = sum(1 for m in st.session_state.mensajes if m["rol"] == "usuario")
 no_entendidas = sum(1 for m in st.session_state.mensajes if m.get("intencion") == "fallback")
+conversacion = "\n\n".join(
+    f'{"Tú" if m["rol"] == "usuario" else "Asistente UPQ"} ({m.get("hora", "")}): {m["texto"]}'
+    for m in st.session_state.mensajes
+)
 
 with st.sidebar:
     st.markdown('<div class="seccion">Esta conversación</div>', unsafe_allow_html=True)
@@ -233,3 +237,5 @@ with st.sidebar:
         <div class="dato"><span>Preguntas hechas</span><b>{total_preguntas}</b></div>
         <div class="dato"><span>No entendidas</span><b>{no_entendidas}</b></div>
     """, unsafe_allow_html=True)
+    st.download_button("Descargar conversación", conversacion, file_name="conversacion_upq.txt",
+                       mime="text/plain", width="stretch")
