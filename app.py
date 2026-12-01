@@ -20,7 +20,9 @@ MENSAJE_FALLBACK = (
 TEMAS = [
     "Carreras", "Posgrado", "Modelo educativo", "Reinscripción", "Carga académica",
     "Transporte", "Credencial", "Contraseñas", "Bajas", "Cambio de carrera",
-    "Servicio social", "Ubicación y contacto", "Deportes y cultura", "Admisión",]
+        "Servicio social", "Ubicación y contacto", "Deportes y cultura", "Admisión",
+    "Cafeterías y OXXO", "Instalaciones",
+]
 
 PREGUNTAS_RAPIDAS = [
     "¿Qué carreras tienen?",
