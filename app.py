@@ -1,6 +1,7 @@
 import base64
 import html
 import json
+from datetime import datetime
 
 import joblib
 import streamlit as st
@@ -98,6 +99,7 @@ st.markdown(f"""
     .usuario .burbuja {{ background: {AZUL_UPQ}; border-bottom-right-radius: 4px; }}
     .bot .burbuja {{ background: {ROJO_UPQ}; border-bottom-left-radius: 4px; }}
     .nombre {{ font-size: .75rem; font-weight: 700; opacity: .85; margin-bottom: .15rem; }}
+    .hora {{ font-size: .68rem; opacity: .75; text-align: right; margin-top: .2rem; }}
     .detalle {{ font-size: .75rem; color: #777; margin: -.3rem 0 .3rem 3.2rem; }}
 
     [data-testid="stChatInput"] {{ border: 2px solid {AZUL_UPQ}; border-radius: 12px; background: #FFFFFF; }}
@@ -136,14 +138,15 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-def burbuja(rol: str, texto: str, detalle: str = "", turno_bot: int = 0):
+def burbuja(rol: str, texto: str, detalle: str = "", turno_bot: int = 0, hora: str = ""):
     if rol == "usuario":
         nombre, foto = "Tú", FOTO_USUARIO
     else:
         nombre, foto = FOTOS_BOT[turno_bot % 2]
     st.markdown(
         f'<div class="fila {rol}"><img class="avatar" src="{foto}">'
-        f'<div class="burbuja"><div class="nombre">{nombre}</div>{html.escape(texto)}</div></div>',
+        f'<div class="burbuja"><div class="nombre">{nombre}</div>{html.escape(texto)}'
+        f'<div class="hora">{hora}</div></div></div>',
         unsafe_allow_html=True,
     )
     if detalle:
@@ -194,19 +197,21 @@ if not st.session_state.get("mensajes"):
         "rol": "bot",
         "texto": "¡Hola! Somos Polo y Poli, los asistentes virtuales de la UPQ. Pregúntanos sobre carreras, "
                  "reinscripción, transporte, credencial, servicio social y otros trámites.",
+        "hora": datetime.now().strftime("%H:%M"),
     }]
 
 pregunta = st.chat_input("Escribe tu pregunta...") or st.session_state.pop("pregunta_pendiente", None)
 if pregunta:
-    st.session_state.mensajes.append({"rol": "usuario", "texto": pregunta})
+    hora = datetime.now().strftime("%H:%M")
+    st.session_state.mensajes.append({"rol": "usuario", "texto": pregunta, "hora": hora})
     respuesta, intencion, confianza = responder(pregunta)
     st.session_state.mensajes.append({
-        "rol": "bot", "texto": respuesta,
+        "rol": "bot", "texto": respuesta, "hora": hora,
         "detalle": f"Intención: {intencion} · Confianza: {confianza:.0%}",
     })
 
 turno_bot = 0
 for msg in st.session_state.mensajes:
-    burbuja(msg["rol"], msg["texto"], msg.get("detalle", "") if mostrar_detalles else "", turno_bot)
+    burbuja(msg["rol"], msg["texto"], msg.get("detalle", "") if mostrar_detalles else "", turno_bot, msg.get("hora", ""))
     if msg["rol"] == "bot":
         turno_bot += 1
