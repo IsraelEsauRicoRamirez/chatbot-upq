@@ -1,5 +1,7 @@
 {
-  "umbral": 0.3,
+  "umbral": 0.4,
+  "f1": 0.92,
+  "fecha_entrenamiento": "30/11/2026",
   "respuestas": {
     "admision": "Para entrar a la UPQ como alumno de nuevo ingreso hay que seguir la convocatoria de admisión que se publica en www.upq.mx. Pasos: 1) Haz tu pre-registro y elige tu carrera con cuidado, porque después no se puede cambiar. 2) Paga el proceso de admisión (15.93 UMA) con tarjeta en el sistema de la universidad o con referencia bancaria en el banco. 3) Manda desde el mismo correo del pre-registro 4 archivos PDF escaneados (no fotos) a proceso.admision@upq.edu.mx: comprobante de pago, certificado o constancia de bachillerato, acta de nacimiento e identificación oficial con foto. Después pasas por 3 etapas obligatorias: curso introductorio, examen de conocimientos y examen de habilidades del pensamiento. Las fechas te llegan por correo. Los resultados se publican en www.upq.mx. Importante: debes terminar la prepa sin adeudos antes de entrar y no hay reembolsos. Las fechas cambian en cada convocatoria.",
     "bajas": "Para tramitar una baja acude a las oficinas de Servicios Estudiantiles, donde te darán un formato físico y te explicarán cómo llenarlo. Baja temporal: debes hacerla dentro de las dos primeras semanas del cuatrimestre y no tener adeudos con la universidad. Baja voluntaria: debes solicitarla antes de que termine el cuatrimestre que estás cursando.",
