@@ -18,14 +18,14 @@ MENSAJE_FALLBACK = (
 TEMAS = [
     "Carreras", "Posgrado", "Modelo educativo", "Reinscripción", "Carga académica",
     "Transporte", "Credencial", "Contraseñas", "Bajas", "Cambio de carrera",
-    "Servicio social", "Ubicación y contacto", "Deportes y cultura",
-]
+    "Servicio social", "Ubicación y contacto", "Deportes y cultura", "Admisión",]
 
 PREGUNTAS_RAPIDAS = [
     "¿Qué carreras tienen?",
     "¿Cuánto cuesta la reinscripción?",
     "¿A qué hora pasa el camión?",
     "Perdí mi credencial",
+    "¿Cuándo es el examen de admisión?",
 ]
 
 
