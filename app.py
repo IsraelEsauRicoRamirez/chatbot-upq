@@ -1,6 +1,7 @@
 import base64
 import html
 import json
+import re
 from datetime import datetime
 
 import joblib
@@ -100,6 +101,7 @@ st.markdown(f"""
     .bot .burbuja {{ background: {ROJO_UPQ}; border-bottom-left-radius: 4px; }}
     .nombre {{ font-size: .75rem; font-weight: 700; opacity: .85; margin-bottom: .15rem; }}
     .hora {{ font-size: .68rem; opacity: .75; text-align: right; margin-top: .2rem; }}
+    .burbuja a {{ color: #FFFFFF; text-decoration: underline; font-weight: 600; }}
     .detalle {{ font-size: .75rem; color: #777; margin: -.3rem 0 .3rem 3.2rem; }}
 
     [data-testid="stChatInput"] {{ border: 2px solid {AZUL_UPQ}; border-radius: 12px; background: #FFFFFF; }}
@@ -138,6 +140,12 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+def enlazar(texto: str) -> str:
+    texto = html.escape(texto)
+    texto = re.sub(r"(www\.[\w.-]*\w)", r'<a href="https://\1" target="_blank">\1</a>', texto)
+    texto = re.sub(r"([\w.-]+@[\w.-]*\w)", r'<a href="mailto:\1">\1</a>', texto)
+    return texto
+
 def burbuja(rol: str, texto: str, detalle: str = "", turno_bot: int = 0, hora: str = ""):
     if rol == "usuario":
         nombre, foto = "Tú", FOTO_USUARIO
@@ -145,7 +153,7 @@ def burbuja(rol: str, texto: str, detalle: str = "", turno_bot: int = 0, hora: s
         nombre, foto = FOTOS_BOT[turno_bot % 2]
     st.markdown(
         f'<div class="fila {rol}"><img class="avatar" src="{foto}">'
-        f'<div class="burbuja"><div class="nombre">{nombre}</div>{html.escape(texto)}'
+        f'<div class="burbuja"><div class="nombre">{nombre}</div>{enlazar(texto)}'
         f'<div class="hora">{hora}</div></div></div>',
         unsafe_allow_html=True,
     )
