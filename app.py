@@ -35,8 +35,7 @@ def cargar_modelo():
     vectorizador = joblib.load("vectorizador.pkl")
     with open("respuestas.json", encoding="utf-8") as f:
         datos = json.load(f)
-    return modelo, vectorizador, datos["respuestas"], datos["umbral"]
-
+    return modelo, vectorizador, datos
 
 @st.cache_resource
 def imagen_base64(ruta: str) -> str:
@@ -45,7 +44,11 @@ def imagen_base64(ruta: str) -> str:
         return f"data:{tipo};base64," + base64.b64encode(f.read()).decode()
 
 
-modelo, vectorizador, respuestas, UMBRAL = cargar_modelo()
+modelo, vectorizador, datos = cargar_modelo()
+respuestas = datos["respuestas"]
+UMBRAL = datos["umbral"]
+F1_MODELO = datos.get("f1", 0.88)
+FECHA_MODELO = datos.get("fecha_entrenamiento", "Sin fecha")
 FOTOS_BOT = [("Polo", imagen_base64("assets/polo.png")), ("Poli", imagen_base64("assets/poli.png"))]
 FOTO_USUARIO = imagen_base64("assets/cardenal.svg")
 
@@ -172,8 +175,9 @@ with st.sidebar:
             <div class="dato"><span>Algoritmo</span><b>SVM lineal</b></div>
             <div class="dato"><span>Vectorización</span><b>TF-IDF</b></div>
             <div class="dato"><span>Intenciones</span><b>{len(respuestas)}</b></div>
-            <div class="dato"><span>F1-score (prueba)</span><b>0.88</b></div>
+            <div class="dato"><span>F1-score (prueba)</span><b>{F1_MODELO:.2f}</b></div>
             <div class="dato"><span>Umbral de confianza</span><b>{UMBRAL:.2f}</b></div>
+            <div class="dato"><span>Entrenado el</span><b>{FECHA_MODELO}</b></div>
         """, unsafe_allow_html=True)
     with st.expander("Contacto UPQ"):
         st.markdown('<div class="contacto">Tel. 442 101 9000<br>comunicacion@upq.mx<br>www.upq.mx</div>',
