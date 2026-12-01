@@ -214,7 +214,7 @@ if pregunta:
     st.session_state.mensajes.append({"rol": "usuario", "texto": pregunta, "hora": hora})
     respuesta, intencion, confianza = responder(pregunta)
     st.session_state.mensajes.append({
-        "rol": "bot", "texto": respuesta, "hora": hora,
+        "rol": "bot", "texto": respuesta, "hora": hora, "intencion": intencion,
         "detalle": f"Intención: {intencion} · Confianza: {confianza:.0%}",
     })
 
@@ -223,3 +223,13 @@ for msg in st.session_state.mensajes:
     burbuja(msg["rol"], msg["texto"], msg.get("detalle", "") if mostrar_detalles else "", turno_bot, msg.get("hora", ""))
     if msg["rol"] == "bot":
         turno_bot += 1
+
+total_preguntas = sum(1 for m in st.session_state.mensajes if m["rol"] == "usuario")
+no_entendidas = sum(1 for m in st.session_state.mensajes if m.get("intencion") == "fallback")
+
+with st.sidebar:
+    st.markdown('<div class="seccion">Esta conversación</div>', unsafe_allow_html=True)
+    st.markdown(f"""
+        <div class="dato"><span>Preguntas hechas</span><b>{total_preguntas}</b></div>
+        <div class="dato"><span>No entendidas</span><b>{no_entendidas}</b></div>
+    """, unsafe_allow_html=True)
